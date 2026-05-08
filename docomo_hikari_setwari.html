@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドコモ光セット割 — 適用条件の変遷</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e8001e;
+    --red-dark: #b50018;
+    --red-light: #ff2d47;
+    --ink: #0d0d0d;
+    --ink-soft: #2a2a2a;
+    --mute: #6b6b6b;
+    --border: #e0e0e0;
+    --bg: #f7f5f0;
+    --white: #ffffff;
+    --gold: #c8963e;
+    --teal: #007a8c;
+    --green: #1a7a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: var(--red);
+    opacity: 0.15;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: 80px; top: 40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--red);
+    opacity: 0.25;
+  }
+  .header-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--red-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+  header h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  header h1 span {
+    color: var(--red-light);
+  }
+  .header-sub {
+    font-size: 14px;
+    color: #aaa;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 20px 40px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 56px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), var(--border));
+  }
+
+  .era {
+    position: relative;
+    margin-bottom: 0;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .era.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .era-dot {
+    position: absolute;
+    left: -28px; top: 20px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--red);
+    z-index: 1;
+  }
+  .era-dot.current {
+    background: var(--green);
+    box-shadow: 0 0 0 2px var(--green), 0 0 12px rgba(26,122,74,0.4);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 2px var(--green), 0 0 8px rgba(26,122,74,0.4); }
+    50% { box-shadow: 0 0 0 2px var(--green), 0 0 18px rgba(26,122,74,0.6); }
+  }
+
+  .era-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .era-card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .era-header {
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 40px; /* toggle用スペース */
+  }
+  .era-header:hover { background: #fafafa; }
+
+  .era-header-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .era-header-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .era-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: var(--mute);
+    font-weight: 300;
+    line-height: 1;
+    width: 24px;
+    text-align: center;
+    transition: transform 0.25s;
+  }
+  .era-toggle.open {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .era-period {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .era-period.active { background: var(--green); }
+  .era-period.old { background: var(--mute); }
+
+  .era-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    /* 折り返し許可するが単語単位で自然に */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .era-badge {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    background: #fff0f2;
+    color: var(--red);
+    border: 1px solid #ffccd0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .era-badge.new {
+    background: #edf9f2;
+    color: var(--green);
+    border-color: #b8e8cb;
+  }
+
+  .era-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .era-body.open { display: block; }
+
+  /* PLAN TABLES inside era */
+  .plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 13px;
+    table-layout: fixed;
+  }
+  .plan-table th {
+    background: var(--ink);
+    color: var(--white);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .plan-table th:last-child { text-align: right; width: 110px; }
+  .plan-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+  }
+  .plan-table tr:last-child td { border-bottom: none; }
+  .plan-table tr:nth-child(even) td { background: #fafafa; }
+  .plan-table td:last-child {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    white-space: nowrap;
+    width: 110px;
+  }
+  /* プラン名タグを改行せず並べるためのスタイル */
+  .plan-name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .plan-chip {
+    display: inline-block;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 12px;
+    white-space: nowrap;
+    line-height: 1.6;
+  }
+
+  .disc-high { color: var(--red); font-weight: 700; }
+  .disc-mid { color: var(--gold); font-weight: 700; }
+  .disc-low { color: var(--mute); }
+  .disc-none { color: #ccc; text-decoration: line-through; }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .tag-ended { background: #f5f5f5; color: var(--mute); border: 1px solid #ddd; }
+  .tag-current { background: #edf9f2; color: var(--green); border: 1px solid #b8e8cb; }
+  .tag-new { background: #fff0f2; color: var(--red); border: 1px solid #ffccd0; }
+
+  .conditions {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #f9f7f3;
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+  }
+  .conditions h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+  .conditions ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .conditions li {
+    font-size: 12.5px;
+    padding-left: 14px;
+    position: relative;
+    color: var(--ink-soft);
+  }
+  .conditions li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--red);
+    font-size: 10px;
+  }
+
+  .note-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fffbf0;
+    border: 1px solid #f0dea0;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #7a5a00;
+  }
+  .note-box strong { color: #5a3e00; }
+
+  /* CURRENT DISCOUNT TABLE */
+  .discount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 0;
+  }
+  .discount-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .discount-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .discount-card.tier-a::after { background: var(--red); }
+  .discount-card.tier-b::after { background: var(--gold); }
+  .discount-card.tier-c::after { background: var(--teal); }
+  .discount-card.tier-x::after { background: #ccc; }
+
+  .dc-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tier-a .dc-amount { color: var(--red); }
+  .tier-b .dc-amount { color: var(--gold); }
+  .tier-c .dc-amount { color: var(--teal); }
+  .tier-x .dc-amount { color: #bbb; text-decoration: line-through; font-size: 20px; }
+
+  .dc-label { font-size: 11px; color: var(--mute); margin-bottom: 10px; }
+  .dc-plans { font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
+  .dc-plans span { display: block; }
+
+  /* SUMMARY TABLE */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 0;
+  }
+  .summary-table th {
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .summary-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .summary-table tr:nth-child(even) td { background: #fafafa; }
+
+  .check { color: var(--green); font-size: 15px; }
+  .cross { color: #ccc; font-size: 15px; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill-red { background: #fff0f2; color: var(--red); }
+  .pill-green { background: #edf9f2; color: var(--green); }
+  .pill-gray { background: #f0f0f0; color: var(--mute); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header, .legend { padding-left: 20px; padding-right: 20px; }
+    .container { padding: 24px 16px 60px; }
+    .era-header { padding: 14px 16px; }
+    .era-body { padding: 0 16px 20px; }
+    .discount-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeUp 0.5s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">NTT Docomo — 料金制度ガイド</div>
+  <h1>ドコモ光セット割<br><span>適用条件の変遷</span></h1>
+  <p class="header-sub">2015年3月のサービス開始から現在（2026年）まで</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>割引あり（最大）</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>割引あり（中）</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div>割引あり（低）</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ccc"></div>対象外</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>現在も適用中</div>
+</div>
+
+<div class="container">
+
+  <!-- ━━━━━━━━━━━━━━━━ 時系列 ━━━━━━━━━━━━━━━━ -->
+  <div class="section-title animate-in">時系列：プランと割引の変遷</div>
+
+  <div class="timeline animate-in delay-1">
+
+    <!-- ERA 1 -->
+    <div class="era" id="era1">
+      <div class="era-dot"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('body1', this)">
+          <div class="era-header-top">
+            <div class="era-period old">2015年3月〜</div>
+            <div class="era-badge">新規MNP限定</div>
+          </div>
+          <div class="era-title">サービス開始期 ―「光スマホ割」</div>
+          <div class="era-toggle" id="toggle1">+</div>
+        </div>
+        <div class="era-body" id="body1">
+          <table class="plan-table">
+            <thead>
+              <tr><th>対象プラン</th><th>条件</th><th>割引額/月</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">カケホーダイプラン（Xi）</span></div></td><td>光シェアパック加入＋新規/MNP</td><td class="disc-high">〜1,350円<br><span class="tag tag-ended">受付終了</span></td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">データプラン（Xi）</span></div></td><td>同上</td><td class="disc-mid">〜350円<br><span class="tag tag-ended">受付終了</span></td></tr>
+            </tbody>
+          </table>
+          <div class="conditions">
+            <h4>適用条件（当時）</h4>
+            <ul>
+              <li>ドコモ光の新規契約と同時に、スマホを<strong>新規契約またはMNP</strong>することが必要</li>
+              <li>「光シェアパック」への加入が必須</li>
+              <li>割引期間は最大<strong>12ヶ月間</strong>（有期割引）</li>
+              <li>ペア回線の名義が同一であること</li>
+            </ul>
+          </div>
+          <div class="note-box">⚠️ この時期のセット割は「期間限定・新規/MNP限定」の施策。現在の永年割引とは別物です。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERA 2 -->
+    <div class="era" id="era2">
+      <div class="era-dot"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('body2', this)">
+          <div class="era-header-top">
+            <div class="era-period old">〜2019年5月</div>
+            <div class="era-badge">新規受付終了</div>
+          </div>
+          <div class="era-title">旧プラン時代 ―「カケホーダイ&amp;パケあえる」</div>
+          <div class="era-toggle" id="toggle2">+</div>
+        </div>
+        <div class="era-body" id="body2">
+          <table class="plan-table">
+            <thead>
+              <tr><th>対象パケットパック</th><th>条件</th><th>割引額/月</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">シェアパック 30GB</span><span class="plan-chip">50GB</span><span class="plan-chip">100GB</span><span class="plan-chip">150GB</span></div></td><td>ペア回線のパケットパック定額料から</td><td class="disc-high">最大3,850円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">シェアパック 10GB</span><span class="plan-chip">15GB</span></div></td><td>同上</td><td class="disc-mid">最大2,200円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ベーシックシェアパック</span></div></td><td>同上（利用量により変動）</td><td class="disc-mid">〜2,200円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">データMパック</span><span class="plan-chip">Lパック</span></div></td><td>ペア回線のみ（家族には適用外）</td><td class="disc-mid">〜1,500円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">データSパック</span></div></td><td>同上</td><td class="disc-low">〜1,000円</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions">
+            <h4>適用条件</h4>
+            <ul>
+              <li>ドコモ光のペア回線で<strong>パケットパック</strong>を契約していること</li>
+              <li>当月内にドコモ光基本使用料の課金が1回線以上あること</li>
+              <li>割引はパケットパックの<strong>定額料から差し引き</strong>（スマホ基本プラン料金ではない）</li>
+              <li>シェアパックは代表回線（親回線）のみ対象。子回線には適用されない</li>
+              <li>ペア回線と名義・支払口座が同一であること</li>
+            </ul>
+          </div>
+          <div class="note-box">⚠️ カケホーダイ&パケあえるは<strong>2019年5月31日で新規受付終了</strong>。既存契約者は引き続き利用可能。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERA 3 -->
+    <div class="era" id="era3">
+      <div class="era-dot"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('body3', this)">
+          <div class="era-header-top">
+            <div class="era-period old">2019年6月〜2022年頃</div>
+            <div class="era-badge">新規受付終了</div>
+          </div>
+          <div class="era-title">新料金プラン時代 ―「ギガホ / ギガライト」</div>
+          <div class="era-toggle" id="toggle3">+</div>
+        </div>
+        <div class="era-body" id="body3">
+          <table class="plan-table">
+            <thead>
+              <tr><th>対象プラン</th><th>割引額/月</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">ギガホ</span><span class="plan-chip">ギガホ プレミア</span><span class="plan-chip">5Gギガホ</span><span class="plan-chip">5Gギガホ プレミア</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ギガライト（〜5/7GB）</span><span class="plan-chip">5Gギガライト（〜5/7GB）</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ギガライト（〜3GB）</span><span class="plan-chip">5Gギガライト（〜3GB）</span></div></td><td class="disc-mid">550円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ギガライト（〜1GB）</span><span class="plan-chip">5Gギガライト（〜1GB）</span></div></td><td class="disc-none">対象外</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ahamo</span></div></td><td class="disc-none">対象外</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions">
+            <h4>適用条件（大きく変わった点）</h4>
+            <ul>
+              <li>割引がパケットパック料金ではなく<strong>スマホの月額料金そのもの</strong>から引かれるように変更</li>
+              <li>ファミリー割引グループ内の<strong>家族全員（最大20回線）</strong>に割引が適用されるようになった</li>
+              <li>同一ファミリー割引グループ内にドコモ光契約があれば適用（ペア回線でなくてもOK）</li>
+              <li>割引は<strong>永年</strong>（有期から永年へ変更）</li>
+              <li>ahamoは対象外（2021年3月サービス開始時点から）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERA 4 -->
+    <div class="era" id="era4">
+      <div class="era-dot"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('body4', this)">
+          <div class="era-header-top">
+            <div class="era-period old">2022年〜2024年</div>
+            <div class="era-badge">一部現存</div>
+          </div>
+          <div class="era-title">eximo / irumo 時代</div>
+          <div class="era-toggle" id="toggle4">+</div>
+        </div>
+        <div class="era-body" id="body4">
+          <table class="plan-table">
+            <thead>
+              <tr><th>対象プラン</th><th>割引額/月</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">eximo</span><span class="plan-chip">eximo ポイ活</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">irumo 3GB</span><span class="plan-chip">6GB</span><span class="plan-chip">9GB</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">irumo 0.5GB</span></div></td><td class="disc-none">対象外</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ギガホ系</span><span class="plan-chip">5Gギガホ系（旧）</span></div></td><td class="disc-high">1,100円（継続）</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ギガライト（〜3GB）</span></div></td><td class="disc-mid">550円（継続）</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ahamo</span><span class="plan-chip">ahamo光</span></div></td><td class="disc-none">対象外</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions">
+            <h4>主な変更点</h4>
+            <ul>
+              <li>eximo・irumoが新たに対象プランに追加</li>
+              <li>irumo 0.5GBプランのみ対象外</li>
+              <li>ahamo光（2023年7月開始）もセット割対象外</li>
+              <li>家族20回線・ファミリー割引グループの仕組みは継続</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERA 5 (CURRENT) -->
+    <div class="era" id="era5">
+      <div class="era-dot current"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('body5', this)">
+          <div class="era-header-top">
+            <div class="era-period active">2024年〜現在（2026年）</div>
+            <div class="era-badge new">現行</div>
+          </div>
+          <div class="era-title">最新プラン時代 ―「ドコモMAX / mini 等」</div>
+          <div class="era-toggle" id="toggle5">+</div>
+        </div>
+        <div class="era-body open" id="body5">
+          <table class="plan-table">
+            <thead>
+              <tr><th>対象プラン</th><th>割引額/月</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">ドコモMAX</span><span class="plan-chip">ドコモ ポイ活MAX</span><span class="plan-chip">ドコモ ポイ活20</span><span class="plan-chip">ドコモmini</span></div></td><td class="disc-high">1,210円 ✦</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">eximo</span><span class="plan-chip">eximo ポイ活</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">irumo 3GB</span><span class="plan-chip">6GB</span><span class="plan-chip">9GB</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">5Gギガホ プレミア</span><span class="plan-chip">5Gギガホ（旧）</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ギガホ プレミア</span><span class="plan-chip">ギガホ（旧）</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">5Gギガライト（1〜3GB）</span><span class="plan-chip">ギガライト（1〜3GB）</span></div></td><td class="disc-mid">550円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">5Gギガライト（1GB以下）</span><span class="plan-chip">ギガライト（1GB以下）</span></div></td><td class="disc-none">対象外</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">irumo 0.5GB</span></div></td><td class="disc-none">対象外</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ahamo</span><span class="plan-chip">ahamo光</span></div></td><td class="disc-none">対象外</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">はじめてスマホプラン</span><span class="plan-chip">U15はじめてスマホプラン</span></div></td><td class="disc-none">対象外</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11px;color:var(--mute);margin-top:6px;">✦ ドコモMAX・ドコモ ポイ活MAX・ドコモ ポイ活20・ドコモmini はすべて同額の1,210円（旧プランより110円増）</p>
+          <div class="conditions">
+            <h4>現在の適用条件（必須）</h4>
+            <ul>
+              <li>ドコモ光とドコモスマホの<strong>契約者名義が同一</strong>であること（ペア回線設定）</li>
+              <li>同一<strong>ファミリー割引グループ</strong>内にドコモ光の契約があること</li>
+              <li>家族への適用は<strong>三親等以内</strong>、最大<strong>20回線</strong>まで</li>
+              <li>当月内にドコモ光基本使用料の課金が<strong>1回線以上</strong>あること</li>
+              <li>対象のスマホ料金プランを契約していること（上表参照）</li>
+              <li>割引期間は<strong>永年</strong>（条件を満たし続ける限り）</li>
+              <li>手続き不要で<strong>自動適用</strong>（開通月から）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <!-- ━━━━━━━━━━━━━━━━ 現在の割引額 ━━━━━━━━━━━━━━━━ -->
+  <div class="section-title animate-in delay-2">現在（2026年）の割引額まとめ</div>
+
+  <div class="discount-grid animate-in delay-2" style="margin-bottom:48px;">
+    <div class="discount-card tier-a">
+      <div class="dc-amount">−1,210円</div>
+      <div class="dc-label">最大割引 / 月（永年）</div>
+      <div class="dc-plans">
+        <span>ドコモMAX</span>
+        <span>ドコモ ポイ活MAX</span>
+        <span>ドコモ ポイ活20</span>
+        <span>ドコモmini</span>
+      </div>
+    </div>
+    <div class="discount-card tier-b">
+      <div class="dc-amount">−1,100円</div>
+      <div class="dc-label">標準割引 / 月（永年）</div>
+      <div class="dc-plans">
+        <span>eximo / eximo ポイ活</span>
+        <span>irumo（3/6/9GB）</span>
+        <span>5Gギガホ系・ギガホ系（旧）</span>
+        <span>ギガライト 3GB超（旧）</span>
+      </div>
+    </div>
+    <div class="discount-card tier-c">
+      <div class="dc-amount">−550円</div>
+      <div class="dc-label">小割引 / 月（永年）</div>
+      <div class="dc-plans">
+        <span>5Gギガライト（1〜3GB）</span>
+        <span>ギガライト（1〜3GB）</span>
+      </div>
+    </div>
+    <div class="discount-card tier-x">
+      <div class="dc-amount">−0円</div>
+      <div class="dc-label">対象外</div>
+      <div class="dc-plans">
+        <span>ahamo / ahamo光</span>
+        <span>irumo 0.5GB</span>
+        <span>ギガライト 1GB以下</span>
+        <span>はじめてスマホプラン系</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ━━━━━━━━━━━━━━━━ 条件早見表 ━━━━━━━━━━━━━━━━ -->
+  <div class="section-title animate-in delay-3">適用条件 早見表</div>
+
+  <div class="animate-in delay-3" style="overflow-x:auto;margin-bottom:40px;">
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>確認項目</th>
+          <th>内容</th>
+          <th>充足？</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>対象スマホプランを契約</strong></td>
+          <td>eximo / irumo（0.5GB除く）/ ドコモMAX系 など</td>
+          <td><span class="pill pill-red">要確認</span></td>
+        </tr>
+        <tr>
+          <td><strong>ドコモ光を契約</strong></td>
+          <td>ドコモ光 1ギガ or 10ギガプラン（ahamo光は別）</td>
+          <td><span class="pill pill-red">要確認</span></td>
+        </tr>
+        <tr>
+          <td><strong>ペア回線の設定</strong></td>
+          <td>スマホとドコモ光の契約者名義が同一</td>
+          <td><span class="pill pill-red">要確認</span></td>
+        </tr>
+        <tr>
+          <td><strong>ファミリー割引グループ</strong></td>
+          <td>家族への適用は同一グループへの加入が必要（三親等以内・最大20回線）</td>
+          <td><span class="pill pill-gray">家族のみ</span></td>
+        </tr>
+        <tr>
+          <td><strong>手続き</strong></td>
+          <td>申し込み不要。上記条件を満たせば自動適用</td>
+          <td><span class="pill pill-green">自動</span></td>
+        </tr>
+        <tr>
+          <td><strong>割引期間</strong></td>
+          <td>永年（条件を満たし続ける限り）</td>
+          <td><span class="pill pill-green">永年</span></td>
+        </tr>
+        <tr>
+          <td><strong>ahamo利用者</strong></td>
+          <td>ahamoはセット割の対象外（ahamo光も別サービス）</td>
+          <td><span class="pill pill-gray">対象外</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:11px;color:var(--mute);text-align:center;line-height:1.8;">
+    ※ 本ページは公開情報をもとに作成したものです。最新の料金・条件はNTTドコモ公式サイトでご確認ください。<br>
+    最終更新：2026年5月
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  function toggle(bodyId, header) {
+    const body = document.getElementById(bodyId);
+    const toggleEl = header.querySelector('.era-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggleEl.classList.toggle('open', !isOpen);
+    toggleEl.textContent = isOpen ? '+' : '×';
+  }
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.era').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.08) + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

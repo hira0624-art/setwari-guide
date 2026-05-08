@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おうち割 光セット — SoftBank / Y!mobile 適用条件の変遷</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sb: #cc0000;       /* SoftBank red */
+    --sb-light: #ff3333;
+    --ym: #e6650a;       /* Y!mobile orange */
+    --ym-light: #ff8533;
+    --ink: #0d0d0d;
+    --ink-soft: #2a2a2a;
+    --mute: #6b6b6b;
+    --border: #e0e0e0;
+    --bg: #f7f5f0;
+    --white: #ffffff;
+    --gold: #c8963e;
+    --green: #1a7a4a;
+    --teal: #007a8c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: var(--sb);
+    opacity: 0.18;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: 100px; top: 50px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--ym);
+    opacity: 0.22;
+  }
+  .header-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #aaa;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+  header h1 {
+    font-size: clamp(24px, 5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .h1-sb { color: #ff5555; }
+  .h1-ym { color: #ffaa55; }
+  .header-sub {
+    font-size: 13px;
+    color: #999;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── TAB SWITCHER ── */
+  .tab-bar {
+    display: flex;
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 14px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--mute);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .tab-btn.active-sb {
+    color: var(--sb);
+    border-bottom-color: var(--sb);
+  }
+  .tab-btn.active-ym {
+    color: var(--ym);
+    border-bottom-color: var(--ym);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 16px 24px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── CONTAINER ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 48px;
+  }
+  .timeline.sb::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--sb), var(--border));
+  }
+  .timeline.ym::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ym), var(--border));
+  }
+
+  .era { position: relative; opacity: 0; transform: translateX(-10px); transition: opacity 0.45s, transform 0.45s; }
+  .era.visible { opacity: 1; transform: translateX(0); }
+
+  .era-dot {
+    position: absolute;
+    left: -24px; top: 18px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--bg);
+    z-index: 1;
+  }
+  .dot-sb { background: var(--sb); box-shadow: 0 0 0 2px var(--sb); }
+  .dot-ym { background: var(--ym); box-shadow: 0 0 0 2px var(--ym); }
+  .dot-current-sb {
+    background: var(--green);
+    box-shadow: 0 0 0 2px var(--green), 0 0 12px rgba(26,122,74,0.4);
+    animation: pulse 2s infinite;
+  }
+  .dot-current-ym {
+    background: var(--green);
+    box-shadow: 0 0 0 2px var(--green), 0 0 12px rgba(26,122,74,0.4);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 2px var(--green), 0 0 8px rgba(26,122,74,0.35); }
+    50%      { box-shadow: 0 0 0 2px var(--green), 0 0 18px rgba(26,122,74,0.6); }
+  }
+
+  /* ── ERA CARD ── */
+  .era-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .era-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+  .era-header {
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 40px;
+  }
+  .era-header:hover { background: #fafafa; }
+
+  .era-header-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .era-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    color: var(--white);
+  }
+  .period-sb     { background: var(--mute); }
+  .period-sb-now { background: var(--green); }
+  .period-ym     { background: var(--mute); }
+  .period-ym-now { background: var(--green); }
+
+  .era-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .era-badge {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-ended  { background: #f5f5f5; color: var(--mute); border: 1px solid #ddd; }
+  .badge-active { background: #edf9f2; color: var(--green); border: 1px solid #b8e8cb; }
+  .badge-note   { background: #fff8ec; color: #9a6000; border: 1px solid #f0d080; }
+
+  .era-toggle {
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: var(--mute);
+    font-weight: 300;
+    line-height: 1;
+    width: 24px;
+    text-align: center;
+    transition: transform 0.25s;
+  }
+  .era-toggle.open { transform: translateY(-50%) rotate(45deg); }
+
+  .era-body {
+    display: none;
+    padding: 0 18px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .era-body.open { display: block; }
+
+  /* ── PLAN TABLE ── */
+  .plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+    table-layout: fixed;
+  }
+  .plan-table th {
+    background: var(--ink);
+    color: var(--white);
+    padding: 7px 10px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .plan-table th:last-child { text-align: right; width: 100px; }
+  .plan-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+  .plan-table tr:last-child td { border-bottom: none; }
+  .plan-table tr:nth-child(even) td { background: #fafafa; }
+  .plan-table td:last-child {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    white-space: nowrap;
+    width: 100px;
+  }
+
+  .plan-name { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .plan-chip {
+    display: inline-block;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 12px;
+    white-space: nowrap;
+    line-height: 1.6;
+  }
+
+  .disc-high { color: var(--sb); font-weight: 700; }
+  .disc-ym   { color: var(--ym); font-weight: 700; }
+  .disc-mid  { color: var(--gold); font-weight: 700; }
+  .disc-low  { color: var(--teal); font-weight: 700; }
+  .disc-none { color: #ccc; text-decoration: line-through; }
+
+  /* ── CONDITIONS ── */
+  .conditions {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #f9f7f3;
+    border-radius: 0 8px 8px 0;
+  }
+  .conditions.sb { border-left: 3px solid var(--sb); }
+  .conditions.ym { border-left: 3px solid var(--ym); }
+  .conditions h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+  .conditions.sb h4 { color: var(--sb); }
+  .conditions.ym h4 { color: var(--ym); }
+  .conditions ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .conditions li {
+    font-size: 12.5px;
+    padding-left: 14px;
+    position: relative;
+    color: var(--ink-soft);
+  }
+  .conditions.sb li::before { content: '▸'; position: absolute; left: 0; color: var(--sb); font-size: 10px; }
+  .conditions.ym li::before { content: '▸'; position: absolute; left: 0; color: var(--ym); font-size: 10px; }
+
+  .note-box {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fffbf0;
+    border: 1px solid #f0dea0;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #7a5a00;
+  }
+
+  /* ── DISCOUNT CARDS ── */
+  .discount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+  .discount-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .discount-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .dc-sb-a::after { background: var(--sb); }
+  .dc-sb-b::after { background: var(--gold); }
+  .dc-ym-a::after { background: var(--ym); }
+  .dc-ym-b::after { background: var(--teal); }
+  .dc-none::after { background: #ccc; }
+
+  .dc-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .dc-sb-a .dc-amount { color: var(--sb); }
+  .dc-sb-b .dc-amount { color: var(--gold); }
+  .dc-ym-a .dc-amount { color: var(--ym); }
+  .dc-ym-b .dc-amount { color: var(--teal); }
+  .dc-none .dc-amount { color: #bbb; font-size: 18px; text-decoration: line-through; }
+
+  .dc-label { font-size: 11px; color: var(--mute); margin-bottom: 8px; }
+  .dc-plans { font-size: 12px; color: var(--ink-soft); line-height: 1.75; }
+
+  /* ── SUMMARY TABLE ── */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 40px;
+  }
+  .summary-table th {
+    background: var(--ink);
+    color: var(--white);
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .summary-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .summary-table tr:nth-child(even) td { background: #fafafa; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill-sb    { background: #fff0f0; color: var(--sb); }
+  .pill-ym    { background: #fff5ee; color: var(--ym); }
+  .pill-green { background: #edf9f2; color: var(--green); }
+  .pill-gray  { background: #f0f0f0; color: var(--mute); }
+  .pill-warn  { background: #fff8ec; color: #9a6000; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header { padding: 36px 20px 32px; }
+    .container { padding: 24px 14px 56px; }
+    .discount-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeUp 0.45s ease both; }
+  .d1 { animation-delay: 0.08s; }
+  .d2 { animation-delay: 0.16s; }
+  .d3 { animation-delay: 0.24s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">SoftBank / Y!mobile — セット割ガイド</div>
+  <h1><span class="h1-sb">おうち割 光セット</span><br><span class="h1-ym">適用条件の変遷</span></h1>
+  <p class="header-sub">SoftBank 光・SoftBank Air開始以来（2015年〜）〜現在（2026年）まで</p>
+</header>
+
+<!-- TAB -->
+<div class="tab-bar">
+  <button class="tab-btn active-sb" onclick="switchTab('sb')">📱 SoftBank（ソフトバンク）</button>
+  <button class="tab-btn" onclick="switchTab('ym')">📱 Y!mobile（ワイモバイル）</button>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--sb)"></div>SB最大割引</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--ym)"></div>YM最大割引</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>中程度の割引</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div>小割引</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ccc"></div>対象外</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>現在適用中</div>
+</div>
+
+<!-- ━━━━━━━━━ SOFTBANK PANEL ━━━━━━━━━ -->
+<div class="tab-panel active" id="panel-sb">
+<div class="container">
+
+  <div class="section-title animate-in">時系列：SoftBankプランと割引の変遷</div>
+
+  <div class="timeline sb animate-in d1">
+
+    <!-- SB ERA 1 -->
+    <div class="era" id="sb-era1">
+      <div class="era-dot dot-sb"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('sb-body1', this)">
+          <div class="era-header-top">
+            <div class="era-period period-sb">2015年〜2019年頃</div>
+            <div class="era-badge badge-ended">新規受付終了</div>
+          </div>
+          <div class="era-title">旧プラン時代 ―「スマホBB割・スマート値引き」</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body" id="sb-body1">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">スマ放題／スマ放題ライト</span><span class="plan-chip">パケットし放題系</span></div></td><td class="disc-mid">〜2,000円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ホワイトプラン系</span></div></td><td class="disc-low">〜1,000円</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions sb">
+            <h4>適用条件（当時）</h4>
+            <ul>
+              <li>SoftBank 光 または SoftBank Air に申し込み</li>
+              <li>光BBユニット・Wi-Fiマルチパック・固定電話サービスの<strong>指定オプション3点セット</strong>への加入が必要</li>
+              <li>割引は<strong>有期</strong>（プランにより2年間など）</li>
+              <li>固定通信サービス1回線につき最大<strong>10回線</strong>まで</li>
+              <li>当時の名称は「スマートBB割」「スマート値引き」など</li>
+            </ul>
+          </div>
+          <div class="note-box">⚠️ 2018年1月17日以降の申し込み分から「おうち割 光セット」に名称統一。それ以前の割引は旧条件を引き継ぎ。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SB ERA 2 -->
+    <div class="era" id="sb-era2">
+      <div class="era-dot dot-sb"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('sb-body2', this)">
+          <div class="era-header-top">
+            <div class="era-period period-sb">2019年〜2021年</div>
+            <div class="era-badge badge-ended">新規受付終了</div>
+          </div>
+          <div class="era-title">ミニフィット・メリハリ時代</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body" id="sb-body2">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">メリハリプラン</span></div></td><td class="disc-high">1,000円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ミニフィットプラン（〜3GB）</span></div></td><td class="disc-high">1,000円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ミニフィットプラン（〜1GB）</span></div></td><td class="disc-mid">500円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">データプランミニ</span></div></td><td class="disc-mid">500円</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions sb">
+            <h4>主な特徴</h4>
+            <ul>
+              <li>利用データ量ではなくプラン種別で割引額が決まる方式に</li>
+              <li>指定オプション3点（オプションパック550円/月）への加入が引き続き必須</li>
+              <li>割引は<strong>永年</strong>に変更（条件継続の限り）</li>
+              <li>家族割引グループ内の最大10回線に適用</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SB ERA 3 -->
+    <div class="era" id="sb-era3">
+      <div class="era-dot dot-sb"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('sb-body3', this)">
+          <div class="era-header-top">
+            <div class="era-period period-sb">2021年〜2023年</div>
+            <div class="era-badge badge-ended">新規受付終了</div>
+          </div>
+          <div class="era-title">メリハリ無制限・ミニフィット＋時代</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body" id="sb-body3">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">メリハリ無制限</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ミニフィットプラン＋（〜3GB）</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ミニフィットプラン＋（〜2GB）</span></div></td><td class="disc-mid">550円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ミニフィットプラン＋（〜1GB）</span></div></td><td class="disc-low">330円</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions sb">
+            <h4>主な変更点</h4>
+            <ul>
+              <li>割引上限が1,000円→<strong>1,100円</strong>に増額</li>
+              <li>指定オプション（オプションパック550円/月）への加入が引き続き必須</li>
+              <li>家族割引グループ内・最大10回線まで</li>
+              <li>自動適用ではなく<strong>別途申し込みが必要</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SB ERA 4 (CURRENT) -->
+    <div class="era" id="sb-era4">
+      <div class="era-dot dot-current-sb"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('sb-body4', this)">
+          <div class="era-header-top">
+            <div class="era-period period-sb-now">2023年〜現在（2026年）</div>
+            <div class="era-badge badge-active">現行</div>
+          </div>
+          <div class="era-title">ペイトク・メリハリ無制限＋時代</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body open" id="sb-body4">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">ペイトク無制限</span><span class="plan-chip">ペイトク50</span><span class="plan-chip">ペイトク30</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">メリハリ無制限＋</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">ミニフィット＋</span></div></td><td class="disc-high">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">メリハリ無制限（旧）</span></div></td><td class="disc-high">1,100円（継続）</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">データプラン メリハリ無制限（旧）</span></div></td><td class="disc-high">1,100円（継続）</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">Linemo（ミニプラン・スマホプラン）</span></div></td><td class="disc-none">対象外</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11px;color:var(--mute);margin-top:6px;">※ ペイトクは2026年6月に新規受付終了、7月よりメリハリ無制限＋へ統合予定</p>
+          <div class="conditions sb">
+            <h4>現在の適用条件（必須）</h4>
+            <ul>
+              <li>SoftBank 光 または SoftBank Air に契約していること</li>
+              <li>指定オプション3点（光BBユニット・Wi-Fiマルチパック・固定電話サービス）を<strong>オプションパック（月550円）</strong>でセット加入すること</li>
+              <li>対象のSoftBankスマホプランを契約していること</li>
+              <li>固定通信サービスの契約者と同一の<strong>家族割引グループ</strong>に加入していること</li>
+              <li>固定・スマホの契約名義がともに<strong>個人名義</strong>であること</li>
+              <li>固定通信サービス1回線につき最大<strong>10回線</strong>まで</li>
+              <li>割引期間は<strong>永年</strong></li>
+              <li><strong>別途申し込みが必要</strong>（自動適用されない）</li>
+            </ul>
+          </div>
+          <div class="note-box">⚠️ ドコモ光セット割と異なり、<strong>オプションパック（月550円）への加入が必須</strong>です。実質の割引額は 1,100円 − 550円 = <strong>550円/月</strong>と捉えることもできます。</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline sb -->
+
+  <div class="section-title animate-in d2">現在（2026年）のSoftBank割引額まとめ</div>
+  <div class="discount-grid animate-in d2">
+    <div class="discount-card dc-sb-a">
+      <div class="dc-amount">−1,100円</div>
+      <div class="dc-label">最大割引 / 月（永年）</div>
+      <div class="dc-plans">
+        ペイトク無制限 / ペイトク50 / ペイトク30<br>
+        メリハリ無制限＋<br>ミニフィット＋（〜3GB）
+      </div>
+    </div>
+    <div class="discount-card dc-sb-b">
+      <div class="dc-amount">実質−550円</div>
+      <div class="dc-label">オプション代550円を差し引いた実質額</div>
+      <div class="dc-plans">
+        割引1,100円 − オプションパック550円<br>
+        = 実質550円/月の節約
+      </div>
+    </div>
+    <div class="discount-card dc-none">
+      <div class="dc-amount">−0円</div>
+      <div class="dc-label">対象外</div>
+      <div class="dc-plans">
+        Linemo（全プラン）<br>
+        ahamo（ソフトバンク系ではないが参考）
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title animate-in d3">SoftBank 適用条件 早見表</div>
+  <div class="animate-in d3" style="overflow-x:auto;margin-bottom:32px;">
+    <table class="summary-table">
+      <thead><tr><th>確認項目</th><th>内容</th><th>補足</th></tr></thead>
+      <tbody>
+        <tr><td><strong>光回線の契約</strong></td><td>SoftBank 光 または SoftBank Air</td><td><span class="pill pill-warn">必須</span></td></tr>
+        <tr><td><strong>オプションパック加入</strong></td><td>光BBユニット＋Wi-Fiマルチパック＋固定電話（月550円）</td><td><span class="pill pill-warn">必須・有料</span></td></tr>
+        <tr><td><strong>対象スマホプラン</strong></td><td>ペイトク系・メリハリ無制限＋・ミニフィット＋など</td><td><span class="pill pill-warn">要確認</span></td></tr>
+        <tr><td><strong>家族割引グループ</strong></td><td>固定契約者と同一グループに加入（最大10回線）</td><td><span class="pill pill-gray">家族のみ</span></td></tr>
+        <tr><td><strong>申し込み</strong></td><td>My SoftBankまたはショップで<strong>別途申し込みが必要</strong></td><td><span class="pill pill-warn">手動</span></td></tr>
+        <tr><td><strong>割引期間</strong></td><td>永年（条件を満たし続ける限り）</td><td><span class="pill pill-green">永年</span></td></tr>
+        <tr><td><strong>Linemo</strong></td><td>対象外</td><td><span class="pill pill-gray">対象外</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:11px;color:var(--mute);text-align:center;line-height:1.8;">
+    ※ 本ページは公開情報をもとに作成しています。最新情報はSoftBank公式サイトでご確認ください。最終更新：2026年5月
+  </div>
+
+  <div style="margin-top:24px;padding:16px 20px;background:var(--white);border:1px solid var(--border);border-radius:12px;border-left:4px solid var(--sb);">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--sb);font-family:'DM Mono',monospace;margin-bottom:10px;">📎 公式参考リンク</div>
+    <a href="https://www.softbank.jp/mobile/price_plan/renewal-2026/" target="_blank" rel="noopener"
+      style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff5f5;border:1px solid #ffcccc;border-radius:8px;text-decoration:none;color:var(--ink);transition:background 0.2s;">
+      <span style="font-size:20px;flex-shrink:0;">🔗</span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--sb);">ソフトバンク 料金プラン改定のお知らせ（2026年7月〜）</div>
+        <div style="font-size:11px;color:var(--mute);margin-top:2px;">softbank.jp — 料金プランのサービス内容と月額料金の改定について</div>
+      </div>
+      <span style="margin-left:auto;color:var(--mute);font-size:14px;flex-shrink:0;">→</span>
+    </a>
+  </div>
+
+</div><!-- /container sb -->
+</div><!-- /panel sb -->
+
+
+<!-- ━━━━━━━━━ Y!MOBILE PANEL ━━━━━━━━━ -->
+<div class="tab-panel" id="panel-ym">
+<div class="container">
+
+  <div class="section-title animate-in">時系列：Y!mobileプランと割引の変遷</div>
+
+  <div class="timeline ym animate-in d1">
+
+    <!-- YM ERA 1 -->
+    <div class="era" id="ym-era1">
+      <div class="era-dot dot-ym"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('ym-body1', this)">
+          <div class="era-header-top">
+            <div class="era-period period-ym">〜2021年頃</div>
+            <div class="era-badge badge-ended">新規受付終了</div>
+          </div>
+          <div class="era-title">旧プラン時代 ―「スマホプラン・スマホベーシックプラン」</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body" id="ym-body1">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">スマホプラン L</span></div></td><td class="disc-ym">1,100円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">スマホプラン M/R</span></div></td><td class="disc-mid">770円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">スマホプラン S</span></div></td><td class="disc-low">550円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">スマホベーシックプラン S/M/R/L</span></div></td><td class="disc-low">550円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">データプラン L</span><span class="plan-chip">Pocket WiFiプラン2</span></div></td><td class="disc-low">550円</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions ym">
+            <h4>適用条件（当時）</h4>
+            <ul>
+              <li>SoftBank 光 または SoftBank Air に申し込み</li>
+              <li>ワイモバイルの対象プランを契約していること</li>
+              <li>オプションパック（月550円）への加入が必要</li>
+              <li>固定通信サービス1回線につき最大<strong>10回線</strong></li>
+              <li><strong>別途申し込みが必要</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YM ERA 2 -->
+    <div class="era" id="ym-era2">
+      <div class="era-dot dot-ym"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('ym-body2', this)">
+          <div class="era-header-top">
+            <div class="era-period period-ym">2021年〜2023年</div>
+            <div class="era-badge badge-ended">新規受付終了</div>
+          </div>
+          <div class="era-title">シンプル S/M/L 時代</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body" id="ym-body2">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">シンプル S</span><span class="plan-chip">M</span><span class="plan-chip">L</span></div></td><td class="disc-ym">最大1,188円</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions ym">
+            <h4>主な特徴</h4>
+            <ul>
+              <li>シンプルS/M/L全プランで一律最大1,188円割引に統一</li>
+              <li>オプションパック（月550円）への加入が必要</li>
+              <li>家族割引との重複適用不可（いずれか大きい方を適用）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YM ERA 3 -->
+    <div class="era" id="ym-era3">
+      <div class="era-dot dot-ym"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('ym-body3', this)">
+          <div class="era-header-top">
+            <div class="era-period period-ym">2023年〜2025年9月</div>
+            <div class="era-badge badge-ended">新規受付終了</div>
+          </div>
+          <div class="era-title">シンプル2 S/M/L 時代</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body" id="ym-body3">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">シンプル2 M</span><span class="plan-chip">L</span></div></td><td class="disc-ym">最大1,650円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">シンプル2 S</span></div></td><td class="disc-mid">最大1,188円</td></tr>
+            </tbody>
+          </table>
+          <div class="conditions ym">
+            <h4>主な変更点</h4>
+            <ul>
+              <li>シンプル3 S の割引額が旧シンプル2 S の1,100円から<strong>1,650円に増額</strong>（M/Lと同額に統一）</li>
+              <li>シンプル3 S/M/L すべてで<strong>一律1,650円</strong>割引に</li>
+              <li>シンプル2は2025年9月25日をもって新規受付終了</li>
+              <li>家族割引との重複適用不可は継続</li>
+            </ul>
+          </div>
+          <div class="note-box">💡 ワイモバイルはもともとの基本料が安いため、割引率が非常に高い。シンプル2 Sは割引後880円台になるケースも。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YM ERA 4 (CURRENT) -->
+    <div class="era" id="ym-era4">
+      <div class="era-dot dot-current-ym"></div>
+      <div class="era-card">
+        <div class="era-header" onclick="toggle('ym-body4', this)">
+          <div class="era-header-top">
+            <div class="era-period period-ym-now">2025年9月〜現在（2026年）</div>
+            <div class="era-badge badge-active">現行</div>
+          </div>
+          <div class="era-title">シンプル3 S/M/L 時代</div>
+          <div class="era-toggle">+</div>
+        </div>
+        <div class="era-body open" id="ym-body4">
+          <table class="plan-table">
+            <thead><tr><th>対象プラン</th><th>割引額/月</th></tr></thead>
+            <tbody>
+              <tr><td><div class="plan-name"><span class="plan-chip">シンプル3 S</span><span class="plan-chip">M</span><span class="plan-chip">L</span></div></td><td class="disc-ym">1,650円</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">シンプル2 M/L（旧・継続利用者）</span></div></td><td class="disc-ym">1,650円（継続）</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">シンプル2 S（旧・継続利用者）</span></div></td><td class="disc-mid">1,100円（継続）</td></tr>
+              <tr><td><div class="plan-name"><span class="plan-chip">シンプル S/M/L（旧）</span></div></td><td class="disc-mid">1,188円（継続）</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11px;color:var(--mute);margin-top:6px;">※ 1GB以下利用時：シンプル3 Mは1,100円割引、Lは2,200円割引に変動</p>
+          <div class="conditions ym">
+            <h4>現在の適用条件（必須）</h4>
+            <ul>
+              <li>SoftBank 光・Air などの<strong>対象固定通信サービス</strong>を契約していること</li>
+              <li>オプションパック（月<strong>550円</strong>）への加入が必要</li>
+              <li>ワイモバイルの対象プランを<strong>個人名義</strong>で契約していること</li>
+              <li>固定通信サービスのお申し込み後<strong>180日以内</strong>に開通すること</li>
+              <li>固定通信サービス1回線につき最大<strong>10回線</strong></li>
+              <li>家族割引サービス・おうち割でんきセット（E）との<strong>重複適用不可</strong>（いずれか大きい方のみ）</li>
+              <li>割引期間は<strong>永年</strong></li>
+              <li><strong>別途申し込みが必要</strong>（My Y!mobile またはショップ）</li>
+            </ul>
+          </div>
+          <div class="note-box">⚠️ 家族割引（副回線割引）とおうち割光セット（A）は<strong>重複不可</strong>です。家族全員の主回線にはおうち割を、副回線には家族割引を使い分けるのが一般的な活用法です。</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline ym -->
+
+  <div class="section-title animate-in d2">現在（2026年）のY!mobile割引額まとめ</div>
+  <div class="discount-grid animate-in d2">
+    <div class="discount-card dc-ym-a">
+      <div class="dc-amount">−1,650円</div>
+      <div class="dc-label">最大割引 / 月（永年） S/M/L全プラン共通</div>
+      <div class="dc-plans">
+        シンプル3 S / M / L<br>
+        （旧）シンプル2 M / L
+      </div>
+    </div>
+    <div class="discount-card dc-ym-b">
+      <div class="dc-amount">−1,188円</div>
+      <div class="dc-label">旧シンプル S/M/L（継続利用者のみ）</div>
+      <div class="dc-plans">
+        （旧）シンプル S / M / L<br>
+        ※新規受付終了（2023年10月）
+      </div>
+    </div>
+    <div class="discount-card dc-sb-b">
+      <div class="dc-amount">実質−1,100円</div>
+      <div class="dc-label">M/Lプランの実質額（オプション差引後）</div>
+      <div class="dc-plans">
+        1,650円 − オプションパック550円<br>
+        = 実質1,100円/月の節約
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title animate-in d3">Y!mobile 適用条件 早見表</div>
+  <div class="animate-in d3" style="overflow-x:auto;margin-bottom:32px;">
+    <table class="summary-table">
+      <thead><tr><th>確認項目</th><th>内容</th><th>補足</th></tr></thead>
+      <tbody>
+        <tr><td><strong>光回線の契約</strong></td><td>SoftBank 光・Air・NURO光など対象固定通信サービス</td><td><span class="pill pill-warn">必須</span></td></tr>
+        <tr><td><strong>オプションパック加入</strong></td><td>月550円（光BBユニット・Wi-Fiマルチパック・固定電話）</td><td><span class="pill pill-warn">必須・有料</span></td></tr>
+        <tr><td><strong>対象スマホプラン</strong></td><td>シンプル3 S/M/L（旧シンプル2・シンプルも継続可）</td><td><span class="pill pill-warn">要確認</span></td></tr>
+        <tr><td><strong>開通期限</strong></td><td>申し込みから<strong>180日以内</strong>に固定回線が開通すること</td><td><span class="pill pill-warn">期限あり</span></td></tr>
+        <tr><td><strong>家族割引との関係</strong></td><td>家族割引（副回線）との<strong>重複不可</strong></td><td><span class="pill pill-gray">どちらか一方</span></td></tr>
+        <tr><td><strong>申し込み</strong></td><td>My Y!mobile またはワイモバイルショップで<strong>別途申し込み</strong></td><td><span class="pill pill-warn">手動</span></td></tr>
+        <tr><td><strong>割引期間</strong></td><td>永年（条件を満たし続ける限り）</td><td><span class="pill pill-green">永年</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:11px;color:var(--mute);text-align:center;line-height:1.8;">
+    ※ 本ページは公開情報をもとに作成しています。最新情報はY!mobile公式サイトでご確認ください。最終更新：2026年5月
+  </div>
+
+  <div style="margin-top:24px;padding:16px 20px;background:var(--white);border:1px solid var(--border);border-radius:12px;border-left:4px solid var(--ym);">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--ym);font-family:'DM Mono',monospace;margin-bottom:10px;">📎 公式参考リンク</div>
+    <a href="https://www.ymobile.jp/store/sp/ymsb/" target="_blank" rel="noopener"
+      style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff8f0;border:1px solid #ffd0a0;border-radius:8px;text-decoration:none;color:var(--ink);transition:background 0.2s;">
+      <span style="font-size:20px;flex-shrink:0;">🔗</span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--ym);">ワイモバイル シンプル3 料金プラン公式ページ</div>
+        <div style="font-size:11px;color:var(--mute);margin-top:2px;">ymobile.jp — ワイモバイルは基本使用料がずーっとおトク！</div>
+      </div>
+      <span style="margin-left:auto;color:var(--mute);font-size:14px;flex-shrink:0;">→</span>
+    </a>
+  </div>
+
+</div><!-- /container ym -->
+</div><!-- /panel ym -->
+
+<script>
+  function switchTab(key) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active-sb', 'active-ym');
+    });
+    document.getElementById('panel-' + key).classList.add('active');
+    const btns = document.querySelectorAll('.tab-btn');
+    if (key === 'sb') btns[0].classList.add('active-sb');
+    else btns[1].classList.add('active-ym');
+    // trigger animations
+    document.querySelectorAll('#panel-' + key + ' .era').forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.07) + 's';
+      setTimeout(() => el.classList.add('visible'), 50);
+    });
+  }
+
+  function toggle(bodyId, header) {
+    const body = document.getElementById(bodyId);
+    const toggleEl = header.querySelector('.era-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggleEl.classList.toggle('open', !isOpen);
+    toggleEl.textContent = isOpen ? '+' : '×';
+  }
+
+  // Initial animation
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.era').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
